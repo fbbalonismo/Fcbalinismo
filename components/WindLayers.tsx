@@ -174,7 +174,10 @@ export default function WindLayers({
       </div>
 
       <div className="wl-head">
-        <div>Altura</div>
+        <div>
+          Altura
+          <small className="wl-head-sub">da base</small>
+        </div>
         <div>Vai para</div>
         <div>Velocidade</div>
         <div className="wl-cmp">Outros</div>
@@ -196,7 +199,15 @@ export default function WindLayers({
               <div className={`wl-row${r.m === 0 ? " ground" : ""}${r.m > 0 && r.m <= OPS_MAX_M ? " ops" : ""}`}>
                 <div className="wl-alt">
                   {r.label}
-                  {r.ft !== null && <small>{r.ft.toLocaleString("pt-BR")} ft</small>}
+                  {elevation != null ? (
+                    <small className="wl-msl">
+                      alt. {Math.round(elevation + r.m).toLocaleString("pt-BR")} m
+                      <br />
+                      {Math.round((elevation + r.m) * 3.28084).toLocaleString("pt-BR")} ft
+                    </small>
+                  ) : (
+                    r.ft !== null && <small>{r.ft.toLocaleString("pt-BR")} ft</small>
+                  )}
                 </div>
                 <div className="wl-dir">
                   <span className="wl-arrow" style={{ borderColor: speedColor(r.kt) }}>
@@ -255,8 +266,10 @@ export default function WindLayers({
           <span className="wl-ag alta" /> <span className="wl-ag media" /> <span className="wl-ag baixa" /> concordância dos modelos
         </span>
         <span style={{ flexBasis: "100%" }}>
-          Leia de baixo para cima, como o balão sobe. A seta aponta para onde o balão vai. Alturas acima da base
-          {elevation != null ? ` (${Math.round(elevation)} m)` : ""}.
+          Leia de baixo para cima, como o balão sobe. A seta aponta para onde o balão vai. O número grande é a altura
+          acima da base{elevation != null ? ` (${Math.round(elevation)} m)` : ""}; o pequeno (&ldquo;alt.&rdquo;) é a
+          altitude acima do nível do mar — é essa que o Windy e o altímetro usam (ex.: &ldquo;1500 m&rdquo; no Windy
+          {elevation != null ? ` ≈ ${Math.max(0, Math.round((1500 - elevation) / 10) * 10)} m da base` : ""}).
         </span>
       </div>
     </div>
